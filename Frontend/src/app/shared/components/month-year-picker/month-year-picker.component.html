@@ -1,0 +1,21 @@
+<div id="month-year-picker__container" class="input-group">
+  <input
+    type="text"
+    class="form-control form-control-sm bg-body"
+    [bsConfig]="bsConfig"
+    #dp="bsDatepicker"
+    bsDatepicker
+    [bsValue]="value"
+    (bsValueChange)="onDateChange($event)"
+    [value]="value ? formattedDate(value) : ''"
+    [disabled]="true"
+    placeholder="Todos os meses"
+    readonly
+  />
+  <button class="btn btn-icon btn-danger" type="button" *ngIf="value" (click)="clearDate()">
+    <i class="feather icon-x"></i>
+  </button>
+  <button class="btn btn-icon btn-primary" (click)="dp.toggle()" type="button">
+    <i class="feather icon-calendar fs-6"></i>
+  </button>
+</div>

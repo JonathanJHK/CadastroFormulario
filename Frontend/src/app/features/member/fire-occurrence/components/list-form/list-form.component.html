@@ -1,0 +1,170 @@
+<div id="member__list-occurrence-fire" class="row">
+  <div class="col-sm-12 mb-2 px-0">
+    <div class="float-end">
+      <button type="button" class="btn btn-icon-md btn-primary shadow-1 m-0" [routerLink]="['/member/forms/register']">
+        <i class="feather icon-plus fs-5"></i>
+      </button>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-header">
+      <h5>
+        <i class="feather icon-clipboard text-primary m-r-10"></i>
+        <small>Listagem de Formulário para Acompanhamento Mensal de Ocorrências de Incêndios</small>
+      </h5>
+    </div>
+    <div class="card-body">
+      <div class="table-responsive">
+        <table class="table table-striped">
+          <thead>
+            <tr>
+              <th class="text-muted">Responsável</th>
+              <th class="text-muted">Empresa</th>
+              <th class="text-muted">Ocorrências de incêndios</th>
+              <th class="text-muted">N. Ocorrências</th>
+              <th class="text-muted">Data</th>
+              <th class="text-muted">Criado em</th>
+              <th class="text-muted">Ação</th>
+            </tr>
+          </thead>
+          <tbody *ngIf="fireOccurrence$ | async as fireOccurrence">
+            <tr *ngIf="fireOccurrence.data.length === 0">
+              <td colspan="10" class="text-muted">Nenhum dado encontrado</td>
+            </tr>
+            <tr class="align-middle" *ngFor="let item of fireOccurrence.data">
+              <td>{{ item.responsibleName }}</td>
+              <td>{{ item.companyName }}</td>
+              <td>
+                <span class="text-success" *ngIf="item.occurred">
+                  <i class="feather icon-check-circle text-success"></i>
+                  {{ item.occurred ? 'Sim' : 'Não' }}
+                </span>
+                <span class="text-danger" *ngIf="!item.occurred">
+                  <i class="feather icon-x-circle"></i>
+                  {{ item.occurred ? 'Sim' : 'Não' }}
+                </span>
+              </td>
+              <td>{{ item.numberOccurrences || '-' }}</td>
+              <td>{{ getMonthName(item.month) | titlecase }} - {{ item.year }}</td>
+              <td>{{ item.createdAt | date: 'dd/MM/yyyy HH:mm' }}</td>
+              <td>
+                <div class="d-flex align-items-center justify-content-center">
+                  <button
+                    type="button"
+                    class="btn btn-icon-sm btn-primary"
+                    ngbPopover="Visualizar"
+                    triggers="mouseenter:mouseleave"
+                    popoverClass="popover-primary"
+                    (click)="openModal(content, item)"
+                  >
+                    <i class="feather icon-eye"></i>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <app-pagination
+        [total]="pagination.total"
+        [page]="pagination.page"
+        [limit]="pagination.limit"
+        [pageSizeOptions]="[5, 10, 25, 50]"
+        (pageChange)="onPageChange($event)"
+        (limitChange)="onLimitChange($event)"
+      ></app-pagination>
+    </div>
+  </div>
+</div>
+
+<ng-template #content let-modal>
+  <div class="modal-header">
+    <h4 class="modal-title" id="modal-basic-title">Formulário para Acompanhamento Mensal de Ocorrências de Incêndios</h4>
+    <button type="button" class="btn-close" aria-label="Close" (click)="modal.dismiss('Cross click')"></button>
+  </div>
+  <div class="modal-body container">
+    <div class="row">
+      <div class="col-12 col-md-4 mb-2 mb-md-3">
+        <label class="fw-bolder text-muted">
+          Responsável:
+          <span class="fw-semibold text-dark fs-6">{{ this.selectedFireOccurrence.responsibleName }}</span>
+        </label>
+      </div>
+      <div class="col-12 col-md-4 mb-2 mb-md-3">
+        <label class="fw-bolder text-muted">
+          Empresa:
+          <span class="fw-semibold text-dark fs-6">{{ this.selectedFireOccurrence.companyName }}</span>
+        </label>
+      </div>
+      <div class="col-12 col-md-4 mb-2 mb-md-3">
+        <label class="fw-bolder text-muted">
+          Mês:
+          <span class="fw-semibold text-dark fs-6">{{ getMonthName(this.selectedFireOccurrence.month) | titlecase }}</span>
+        </label>
+      </div>
+      <hr/>
+      <div class="col-12 col-md-12 mb-2 mb-md-3">
+        <label class="fw-bolder text-muted">
+          Houve ocorrências de incêndios?
+          <span class="fw-semibold text-dark fs-6">{{ this.selectedFireOccurrence.occurred ? 'Sim' : 'Não' }}</span>
+        </label>
+      </div>
+      <span class="row" *ngIf="this.selectedFireOccurrence.occurred">
+        <div class="col-12 col-md-12 mb-2 mb-md-3">
+          <label class="fw-bolder text-muted">
+            Número de ocorrências de incêndios registradas:
+            <span class="fw-semibold text-dark fs-6">{{ this.selectedFireOccurrence.numberOccurrences || '-' }}</span>
+          </label>
+        </div>
+        <div class="col-12 col-md-6 mb-2 mb-md-3">
+          <label class="fw-bolder text-muted">
+            Número de ocorrências de incêndios registradas em área própria (sob gestão da empresa):
+            <span class="fw-semibold text-dark fs-6">
+              {{ this.selectedFireOccurrence.numberOccurrencesOwnArea || '-' }}
+            </span>
+          </label>
+        </div>
+        <div class="col-12 col-md-6 mb-2 mb-md-3">
+          <label class="fw-bolder text-muted">
+            Número de área própria queimada durante a(s) ocorrência(s) no total do(s) foco(s) apurado(s) em hectares:
+            <span class="fw-semibold text-dark fs-6">{{ this.selectedFireOccurrence.numberOccurrencesOwnArea || '0' }} hectares</span>
+          </label>
+        </div>
+        <hr />
+        <div class="col-12 col-md-12 mb-2 mb-md-3">
+          <label class="fw-bolder text-muted">
+            Atuou em incêndios em áreas de vizinhos ou parceiros?
+            <span class="fw-semibold text-dark fs-6">
+              {{ this.selectedFireOccurrence.actedNeighborArea ? 'Sim' : 'Não' }}
+            </span>
+          </label>
+        </div>
+        <div class="row" *ngIf="this.selectedFireOccurrence.actedNeighborArea">
+          <div class="col-12 col-md-6 mb-2 mb-md-3">
+            <label class="fw-bolder text-muted">
+              Número de atuação em incêndios em área de vizinhos ou parceiros:
+              <span class="fw-semibold text-dark fs-6">
+                {{ this.selectedFireOccurrence.timesActedNeighborArea || '0' }}
+              </span>
+            </label>
+          </div>
+          <div class="col-12 col-md-6 mb-2 mb-md-3">
+            <label class="fw-bolder text-muted">
+              Quantos hectares afetados em áreas de vizinhos ou parceiros:
+              <span class="fw-semibold text-dark fs-6">{{ this.selectedFireOccurrence.hectaresBurnedNeighborArea || '0' }} hectares</span>
+            </label>
+          </div>
+        </div>
+        <hr />
+        <div class="col-12 col-md-12 mb-2 mb-md-3">
+          <label class="fw-bolder text-muted">
+            Número total de área queimada durante a(s) ocorrência(s) no total do(s) foco(s) apurado(s) em hectares (sob gestão da empresa e
+            terceiros):
+            <span class="fw-semibold text-dark fs-6">{{ this.selectedFireOccurrence.hectaresBurnedTotalArea || '0' }} hectares</span>
+          </label>
+        </div>
+      </span>
+    </div>
+  </div>
+</ng-template>

@@ -1,0 +1,60 @@
+<div class="auth-wrapper">
+  <div class="auth-content">
+    <div class="auth-bg">
+      <span class="r"></span>
+      <span class="r s"></span>
+      <span class="r s"></span>
+      <span class="r"></span>
+    </div>
+    <div class="card">
+      <div class="card-body text-center">
+        <form class="needs-validation" [formGroup]="formLogin">
+          <div class="mb-4">
+            <i class="feather icon-unlock auth-icon"></i>
+          </div>
+          <h3 class="mb-4">Login Admin</h3>
+          <div class="input-group mb-3">
+            <input
+              type="text"
+              class="form-control"
+              placeholder="Nome de Usuário"
+              formControlName="username"
+              tabindex="1"
+              [ngClass]="{
+                'is-invalid': formLogin.get('username')?.invalid && formLogin.get('username')?.touched
+              }"
+              required
+            />
+          </div>
+          <div class="input-group mb-4">
+            <input
+              type="password"
+              class="form-control"
+              placeholder="Digite sua senha"
+              formControlName="password"
+              tabindex="2"
+              [ngClass]="{
+                'is-invalid': formLogin.get('password')?.invalid && formLogin.get('password')?.touched
+              }"
+              required
+            />
+          </div>
+          <div class="form-group text-start mb-4">
+            <div class="checkbox checkbox-fill d-inline">
+              <input type="checkbox" name="checkbox-fill-1" id="checkbox-fill-a1" formControlName="rememberme" />
+              <label for="checkbox-fill-a1" class="cr">Lembrar-me</label>
+            </div>
+          </div>
+          <button class="btn btn-primary mb-4" type="submit" [disabled]="!formLogin.valid || loadingService.loading()" (click)="login()">
+            <span class="spinner-border spinner-border-sm me-2 align-middle" role="status" *ngIf="loadingService.loading()"></span>
+            <span>Login</span>
+          </button>
+          <p class="mb-2 text-muted">
+            Esqueceu sua senha?
+            <a [routerLink]="['/auth/reset-password']">Recuperar</a>
+          </p>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

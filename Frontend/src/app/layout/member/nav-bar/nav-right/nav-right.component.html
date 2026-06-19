@@ -1,0 +1,106 @@
+<ul class="navbar-nav">
+  <li>
+    <a href="javascript:" (click)="toggleTheme()">
+      <i class="icon feather icon-moon layout-mode-dark"></i>
+      <i class="icon feather icon-sun layout-mode-light"></i>
+    </a>
+  </li>
+  <li>
+    <div class="dropdown" ngbDropdown placement="auto">
+      <a ngbDropdownToggle href="javascript:" data-toggle="dropdown"><i class="icon feather icon-bell"></i>
+        <span class="badge badge-pill bg-danger pc-h-badge" *ngIf="countUnread > 0">
+          {{ countUnread }}
+        </span>
+      </a>
+      <div ngbDropdownMenu class="dropdown-menu dropdown-menu-end notification">
+        <div class="notification-head">
+          <h6 class="d-inline-block m-b-0">Notificações</h6>
+          <div class="float-end">
+            <!-- <a href="javascript:" class="m-r-10 text-decoration-none">ler todas</a>
+            <a href="javascript:" class="text-decoration-none">clear all</a> -->
+          </div>
+        </div>
+        <ul class="notification-body" *ngIf="userNotifications$ | async as userNotifications">
+          <li class="n-title">
+            <p class="m-b-0">NOVO</p>
+          </li>
+          @if (userNotifications.notifications.data.length === 0) {
+            <li class="notification">
+              <div class="d-flex">
+                <small class="text-center text-muted text-sm">Não há notificação</small>
+              </div>
+            </li>
+          } @else {
+            @for (notification of userNotifications.notifications.data; track notification.id) {
+              <li
+                class="notification cursor-pointer"
+                [ngClass]="{ 'bg-secondary bg-opacity-25': notification.notificationUsers[0]?.isRead }"
+                routerLink="/member/notifications"
+                [queryParams]="{ id: notification.id }"
+              >
+                <div class="flex-grow-1">
+                  <p>
+                    <strong>{{ notification.title }}</strong>
+                    <span class="n-time text-muted">
+                      <i class="icon feather icon-clock"></i>
+                      {{ notification.createdAt | date: 'dd/MM HH:mm' }}
+                    </span>
+                  </p>
+                  <p class="text-truncate text-muted mb-0" style="max-width: 100%">
+                    {{ notification.description }}
+                  </p>
+                </div>
+              </li>
+            }
+          }
+        </ul>
+        <div class="notification-footer">
+          <a href="javascript:" routerLink="/member/notifications">Mostrar tudo</a>
+        </div>
+      </div>
+    </div>
+  </li>
+  <li>
+    <div class="dropdown drp-user" ngbDropdown placement="auto">
+      <a href="javascript:" ngbDropdownToggle data-toggle="dropdown">
+        <i class="icon feather icon-user"></i>
+      </a>
+      <div class="dropdown-menu dropdown-menu-end profile-notification" ngbDropdownMenu>
+        <div class="d-flex pro-head gap-3">
+          <div class="flex-shrink-0">
+            <img src="assets/images/user/avatar-1.jpg" class="img-radius me-0 border border-3 border-white" alt="User-Profile-Image" />
+          </div>
+          <div class="flex-grow-1">
+            <div>{{ userLogged?.name || 'Membro' | titlecase }}</div>
+            <p class="text-white text-opacity-75 mb-0">
+              <small>{{ userLogged?.email }}</small>
+            </p>
+          </div>
+          <a href="javascript:" class="dud-logout" title="Logout" (click)="logout()">
+            <i class="feather icon-log-out"></i>
+          </a>
+        </div>
+        <ul class="pro-body">
+          <li>
+            <a href="javascript:" class="dropdown-item" routerLink="/member/profile">
+              <i class="feather icon-user"></i>
+              Meu Perfil
+            </a>
+          </li>
+          <!-- <li>
+            <a href="javascript:" class="dropdown-item">
+              <i class="feather icon-mail"></i>
+              My Messages
+            </a>
+          </li>
+          <li>
+            <a href="javascript:" class="dropdown-item">
+              <i class="feather icon-lock"></i>
+              Lock Screen
+            </a>
+          </li> -->
+        </ul>
+      </div>
+    </div>
+  </li>
+</ul>

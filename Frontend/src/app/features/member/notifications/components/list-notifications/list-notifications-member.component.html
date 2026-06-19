@@ -1,0 +1,89 @@
+<div id="member__list-notifications" class="row">
+  <div class="card">
+    <div class="card-header">
+      <h5>
+        <i class="feather icon-clipboard text-primary m-r-10"></i>
+        <small>Listagem de Notificações</small>
+      </h5>
+    </div>
+    <div class="card-body">
+      <div>
+        <div class="table-responsive">
+          <table class="table table-striped">
+            <thead>
+              <tr>
+                <th class="text-muted">Título</th>
+                <th class="text-muted">Mensagem</th>
+                <th class="text-muted">Enviado em</th>
+                <th class="text-muted text-center">Ação</th>
+              </tr>
+            </thead>
+            <tbody *ngIf="notifications$ | async as notification">
+              <tr *ngIf="notification.data.length === 0">
+                <td colspan="10" class="text-muted">Nenhuma notificação encontrada</td>
+              </tr>
+              <tr class="align-middle" *ngFor="let item of notification.data">
+                <td>{{ item.title }}</td>
+                <td class="text-truncate mw-20rem">{{ item.description }}</td>
+                <td>{{ item.updatedAt | date: 'dd/MM/yyyy HH:mm' }}</td>
+                <td>
+                  <div class="d-flex align-items-center justify-content-center gap-1">
+                    <button
+                      type="button"
+                      class="btn btn-icon-sm btn-primary"
+                      ngbPopover="Visualizar"
+                      triggers="mouseenter:mouseleave"
+                      popoverClass="popover-primary"
+                      (click)="openModal(content, item)"
+                    >
+                      <i class="feather icon-eye"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <app-pagination
+          [total]="pagination.total"
+          [page]="pagination.page"
+          [limit]="pagination.limit"
+          [pageSizeOptions]="[5, 10, 25, 50]"
+          (pageChange)="onPageChange($event)"
+          (limitChange)="onLimitChange($event)"
+        ></app-pagination>
+      </div>
+    </div>
+  </div>
+</div>
+
+<ng-template #content let-modal>
+  <div class="modal-header">
+    <h5 class="modal-title" id="modal-basic-title">
+      <i class="bi bi-bell me-2"></i>
+      Notificação
+    </h5>
+    <button type="button" class="btn-close" aria-label="Fechar" (click)="modal.dismiss('Cross click')"></button>
+  </div>
+
+  <div class="modal-body">
+    <div class="mb-3">
+      <label class="form-label text-muted">Título</label>
+      <div class="fw-semibold fs-6 text-body">
+        {{ selectedNotification?.title }}
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label text-muted">Mensagem</label>
+      <div class="text-body" [innerHTML]="getDescriptionWithBreaks()"></div>
+    </div>
+
+    <div class="mb-0">
+      <label class="form-label text-muted">Enviado em</label>
+      <div class="text-secondary">
+        {{ selectedNotification?.createdAt | date: 'dd/MM/yyyy HH:mm' }}
+      </div>
+    </div>
+  </div>
+</ng-template>

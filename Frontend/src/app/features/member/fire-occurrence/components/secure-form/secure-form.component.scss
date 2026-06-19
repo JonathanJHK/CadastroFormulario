@@ -1,0 +1,16 @@
+::ng-deep {
+  body.datta-dark .ng-select .ng-select-container {
+    background: #282a2c !important;
+    color: #adb7be !important;
+    border-color: var(--bs-border-color) !important;
+  }
+
+  .ng-select .ng-select-container {
+    background: #f4f7fa !important;
+    border-color: var(--bs-border-color) !important;
+  }
+
+  .ng-select.is-invalid .ng-select-container {
+    border-color: red !important;
+  }
+}

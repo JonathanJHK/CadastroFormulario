@@ -1,0 +1,17 @@
+.user-card .user-about-block {
+  .img-radius {
+    box-shadow: none;
+    width: 80px;
+  }
+
+  .certificated-badge {
+    position: absolute;
+    bottom: -5px;
+    right: -5px;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    background: var(--bs-card-bg);
+    padding: 5px 3px;
+  }
+}

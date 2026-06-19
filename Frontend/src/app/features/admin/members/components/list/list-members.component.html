@@ -1,0 +1,121 @@
+<div id="admin__list-members" class="row">
+  <div class="col-sm-12 mb-2">
+    <div class="float-end d-flex gap-1">
+      <button
+        type="button"
+        class="btn btn-icon-md btn-primary shadow-1"
+        ngbPopover="Aprovar Membros"
+        triggers="mouseenter:mouseleave"
+        [routerLink]="['/admin/members/approval']"
+      >
+        <i class="feather icon-user-check fs-5"></i>
+      </button>
+      <button
+        type="button"
+        class="btn btn-icon-md btn-primary shadow-1"
+        ngbPopover="Registrar Novo Membro"
+        triggers="mouseenter:mouseleave"
+        [routerLink]="['/admin/members/register']"
+      >
+        <i class="feather icon-user-plus fs-5"></i>
+      </button>
+    </div>
+  </div>
+  <div class="col-sm-12">
+    <div class="card">
+      <div class="card-header">
+        <h5>
+          <i class="feather icon-users text-primary m-r-10"></i>
+          <small>Lista de Membros</small>
+        </h5>
+      </div>
+      <div class="card-body">
+        <div class="table-responsive">
+          <table class="table table-striped">
+            <thead>
+              <tr>
+                <th class="text-muted">Usuário</th>
+                <th class="text-muted">Empresa</th>
+                <th class="text-muted">Email</th>
+                <th class="text-muted">Telefone</th>
+                <th class="text-muted">Nível de acesso</th>
+                <th class="text-muted">Status</th>
+                <th class="text-muted">Criado em</th>
+                <th class="text-muted text-center">Ação</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngIf="!(members$ | async)?.data">
+                <td colspan="8" class="text-muted">Nenhum dado encontrado</td>
+              </tr>
+              <tr class="align-middle" *ngFor="let member of (members$ | async)?.data">
+                <td>
+                  <div class="d-flex flex-row align-items-center gap-3">
+                    <img class="img-radius border border-3 border-white w-25rem" src="assets/images/user/avatar-1.jpg" />
+                    <div>
+                      {{ member.username }}
+                    </div>
+                  </div>
+                </td>
+                <td>{{ member.company | titlecase }}</td>
+                <td>{{ member.email }}</td>
+                <td>{{ (member.phone | phone) || '-' }}</td>
+                <td>{{ member.role === 'admin' ? 'Administrador' : 'Membro' }}</td>
+                <td>
+                  <span
+                    class="badge d-inline-flex align-items-center justify-content-center w-100 h-small"
+                    [ngClass]="
+                      member.status === statusMember.APPROVED
+                        ? 'bg-success'
+                        : member.status === statusMember.REJECTED
+                          ? 'bg-danger'
+                          : 'bg-secondary'
+                    "
+                  >
+                    {{
+                      member.status === statusMember.APPROVED
+                        ? 'Aprovado'
+                        : member.status === statusMember.REJECTED
+                          ? 'Reprovado'
+                          : 'Pendente'
+                    }}
+                  </span>
+                </td>
+                <td>{{ member.createdAt | date: 'dd/MM/yyyy' }}</td>
+                <td class="text-center">
+                  <div ngbDropdown class="dropdown">
+                    <a href="javascript:" ngbDropdownToggle>
+                      <i class="feather icon-more-vertical"></i>
+                    </a>
+                    <div ngbDropdownMenu class="dropdown-menu p-1" *ngIf="member.role === 'member'">
+                      @if ((member.status === statusMember.REJECTED || member.status === statusMember.PENDING)) {
+                        <button type="button align-middle" ngbDropdownItem (click)="submitMemberApproval(member.id, true)">
+                          <i class="feather icon-check"></i>
+                          Aprovar
+                        </button>
+                      }
+                      @if ((member.status === statusMember.APPROVED || member.status === statusMember.PENDING)) {
+                        <button type="button align-middle" ngbDropdownItem (click)="submitMemberApproval(member.id, false)">
+                          <i class="feather icon-x"></i>
+                          Reprovar
+                        </button>
+                      }
+                    </div>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <app-pagination
+          [total]="pagination.total"
+          [page]="pagination.page"
+          [limit]="pagination.limit"
+          [pageSizeOptions]="[5, 10, 25, 50]"
+          (pageChange)="onPageChange($event)"
+          (limitChange)="onLimitChange($event)"
+        ></app-pagination>
+      </div>
+    </div>
+  </div>
+</div>

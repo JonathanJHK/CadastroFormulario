@@ -1,0 +1,32 @@
+::ng-deep ngb-pagination {
+  .page-item {
+    margin: 0 2px;
+
+    &.active .page-link {
+      background-color: #007bff;
+      border-color: #007bff;
+      color: #fff;
+      font-weight: 600;
+      box-shadow: 0 2px 6px rgba(0, 123, 255, 0.4);
+    }
+
+    .page-link {
+      border-radius: 0.5rem;
+      transition: all 0.3s ease;
+      color: #007bff;
+      border: 1px solid #dee2e6;
+
+      &:hover {
+        background-color: #f0f8ff;
+        border-color: #007bff;
+      }
+    }
+  }
+
+  .pagination {
+    gap: 4px;
+    justify-content: center;
+    padding: 8px;
+    margin-bottom: 0px;
+  }
+}

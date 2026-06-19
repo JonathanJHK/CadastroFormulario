@@ -1,0 +1,88 @@
+<div id="member__profile" class="row">
+  <div class="col-lg-4">
+    <div class="card user-card">
+      <div class="card-body pb-0">
+        <div class="float-end">
+          <span class="badge bg-light-danger">#{{ userLogged?.id | slice: 0:6 }}</span>
+        </div>
+        <div class="d-flex user-about-block align-items-center mt-0 mb-3">
+          <div class="flex-shrink-0">
+            <div class="position-relative d-inline-block">
+              <img class="img-radius img-fluid" src="../assets/images/user/avatar-1.jpg" alt="User image" />
+              <div class="certificated-badge fa-stack fa-xs">
+                <i class="fas fa-certificate text-primary bg-icon fa-stack-2x"></i>
+                <i class="fas fa-check front-icon text-white fa-stack-1x"></i>
+              </div>
+            </div>
+          </div>
+          <div class="flex-grow-1 ms-3">
+            <h6 class="mb-1">{{ userLogged?.name || 'Membro' | titlecase }}</h6>
+            <p class="mb-0 text-muted">{{ userLogged?.role === 'member' ? 'Membro' : 'Administrador' | titlecase }}</p>
+          </div>
+        </div>
+      </div>
+      <ul class="list-group list-group-flush">
+        <li class="list-group-item py-3">
+          <span class="f-w-500 text-secondary">
+            <i class="feather icon-mail m-r-10"></i>
+            Email
+          </span>
+          <a class="float-end text-secondary">{{ userLogged?.email || 'Não Informado' }}</a>
+        </li>
+        <li class="list-group-item py-3">
+          <span class="f-w-500 text-secondary">
+            <i class="feather icon-phone-call m-r-10"></i>
+            Telefone
+          </span>
+          <a class="float-end text-secondary">{{ (userLogged?.phone | phone) || 'Não Informado' }}</a>
+        </li>
+        <li class="list-group-item border-bottom-0 py-3">
+          <span class="f-w-500 text-secondary">
+            <i class="feather icon-map-pin m-r-10"></i>
+            Empresa
+          </span>
+          <span class="float-end text-secondary">{{ userLogged?.company || 'Não Informado' | titlecase }}</span>
+        </li>
+      </ul>
+      <div class="card-body" *ngIf="false">
+        <div class="row text-center">
+          <div class="col">
+            <h6 class="mb-1">37</h6>
+            <p class="mb-0 text-secondary">Mails</p>
+          </div>
+          <div class="col border-start">
+            <h6 class="mb-1">2749</h6>
+            <p class="mb-0 text-secondary">Followers</p>
+          </div>
+          <div class="col border-start">
+            <h6 class="mb-1">678</h6>
+            <p class="mb-0 text-secondary">Following</p>
+          </div>
+        </div>
+      </div>
+      <ul class="nav flex-column nav-pills p-0 mt-3" ngbNav #nav3="ngbNav" orientation="vertical">
+        <li [ngbNavItem]="1" class="nav-item border-bottom" (click)="activeTab.set(1)">
+          <a class="nav-link f-w-500 py-3" ngbNavLink>
+            <span class="f-w-500 d-inline-flex align-items-center">
+              <i class="mb-0 feather icon-user m-r-10 h5"></i>
+              Informações do Perfil
+            </span>
+            <span class="float-end"><i class="feather icon-chevron-right"></i></span>
+          </a>
+        </li>
+        <li [ngbNavItem]="2" class="nav-item border-bottom" (click)="activeTab.set(2)">
+          <a class="nav-link py-3" ngbNavLink>
+            <span class="f-w-500 d-inline-flex align-items-center">
+              <i class="mb-0 feather icon-shield m-r-10 h5"></i>
+              Alterar Senha
+            </span>
+            <span class="float-end"><i class="feather icon-chevron-right"></i></span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+  <div class="col-lg-8">
+    <div [ngComponentOutlet]="outletComponent" class="shadow-none"></div>
+  </div>
+</div>

@@ -1,0 +1,15 @@
+<div class="d-flex justify-content-center align-items-center gap-3">
+  <ngb-pagination
+    [collectionSize]="total()"
+    [page]="page()"
+    [pageSize]="limit()"
+    (pageChange)="onPageChange($event)"
+    [maxSize]="5"
+    [rotate]="true"
+    [boundaryLinks]="true"
+    size="sm"
+  ></ngb-pagination>
+  <select id="itemsPerPage" class="form-select form-select-sm w-auto" [value]="limit()" (change)="onLimitChange($event)">
+    <option *ngFor="let size of pageSizeOptions" [value]="size">{{ size }}</option>
+  </select>
+</div>

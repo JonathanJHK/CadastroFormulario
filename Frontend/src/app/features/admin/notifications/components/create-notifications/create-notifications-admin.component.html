@@ -1,0 +1,129 @@
+<div id="admin__create-notifications" class="row">
+  <div class="col-sm-12 mb-2 px-0">
+    <div class="float-end">
+      <button
+        type="button"
+        class="btn btn-icon-md btn-primary shadow-1 m-0"
+        ngbPopover="Listagem de notificação"
+        triggers="mouseenter:mouseleave"
+        popoverClass="popover-primary"
+        [routerLink]="['/admin/notifications/list']"
+      >
+        <i class="feather icon-list fs-5"></i>
+      </button>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-header">
+      <h5>
+        <i class="feather icon-user-plus text-primary m-r-10"></i>
+        <small>Criar notificação</small>
+      </h5>
+    </div>
+    <div class="card-body">
+      <form class="needs-validation" [formGroup]="notificationForm">
+        <div class="row">
+          <div class="col-sm-12">
+            <div class="form-group">
+              <label class="mb-2">
+                Título
+                <span class="text-danger">*</span>
+              </label>
+              <input
+                type="text"
+                class="form-control"
+                placeholder="Título"
+                formControlName="title"
+                [ngClass]="{ 'is-invalid': notificationForm.get('title')?.invalid && notificationForm.get('title')?.touched }"
+              />
+              <div id="validationTitleFeedback" class="invalid-feedback">
+                Por favor, informe o título válido. (Min. 3 e máx. 100 caracteres)
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-sm-12">
+            <div class="form-group">
+              <label class="mb-2">
+                Mensagem
+                <span class="text-danger">*</span>
+              </label>
+              <textarea
+                class="form-control"
+                rows="5"
+                placeholder="Mensagem"
+                formControlName="description"
+                max="1000"
+                [ngClass]="{ 'is-invalid': notificationForm.get('description')?.invalid && notificationForm.get('description')?.touched }"
+              ></textarea>
+              <div id="validationMessageFeedback" class="invalid-feedback">
+                Por favor, informe a mensagem valida. (Min. 3 e máx. 2000 caracteres)
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-sm-12">
+            <div class="form-group">
+              <label class="mb-2">Destinatários</label>
+              <ng-select
+                *ngIf="members$ | async as members"
+                [items]="members.data"
+                bindLabel="company"
+                bindValue="id"
+                [multiple]="true"
+                placeholder="Todos Destinatários"
+                notFoundText="Nenhum destinatário encontrado"
+                clearAllText="Limpar todos"
+                [clearable]="true"
+                id="members"
+                formControlName="usersId"
+              ></ng-select>
+            </div>
+          </div>
+
+          <div class="col-sm-12">
+            <div class="form-group">
+              <label for="repeatInterval" class="form-label">Frequência de envio</label>
+              <select class="form-select form-control" id="repeatInterval" formControlName="repeatInterval">
+                <option [ngValue]="null">Nenhuma</option>
+
+                <optgroup label="Horas">
+                  <option value="6h">A cada 6 horas</option>
+                  <option value="12h">A cada 12 horas</option>
+                </optgroup>
+
+                <optgroup label="Dias">
+                  <option value="1d">Todo dia</option>
+                  <option value="2d">A cada 2 dias</option>
+                </optgroup>
+
+                <optgroup label="Semanas">
+                  <option value="1w">Toda semana</option>
+                  <option value="2w">A cada 2 semanas</option>
+                </optgroup>
+
+                <optgroup label="Meses">
+                  <option value="1M">Todo mês</option>
+                  <option value="2M">A cada 2 meses</option>
+                </optgroup>
+              </select>
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+    <div class="card-footer text-end">
+      <button
+        type="submit"
+        class="btn btn-primary m-0"
+        [disabled]="!notificationForm.valid || loadingService.loading()"
+        (click)="onSubmit()"
+      >
+        <span class="spinner-border spinner-border-sm me-2 align-middle" role="status" *ngIf="loadingService.loading()"></span>
+        Criar
+      </button>
+    </div>
+  </div>
+</div>

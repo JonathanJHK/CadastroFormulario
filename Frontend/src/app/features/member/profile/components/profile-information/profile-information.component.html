@@ -1,0 +1,82 @@
+<div id="member__profile-information" class="card">
+  <form class="needs-validation" [formGroup]="formProfileUpdate">
+    <div class="card-header">
+      <h5>
+        <i class="feather icon-user text-primary m-r-10"></i>
+        <small>Informações do Perfil</small>
+      </h5>
+    </div>
+    <div class="card-body">
+      <div class="row">
+        <div class="col-sm-12">
+          <div class="form-group mb-0">
+            <label class="mb-2">
+              Nome Completo
+              <span class="text-danger">*</span>
+            </label>
+            <input
+              type="text"
+              class="form-control"
+              placeholder="Nome Completo"
+              id="name"
+              formControlName="name"
+              [ngClass]="{ 'is-invalid': formProfileUpdate.get('name')?.invalid && formProfileUpdate.get('name')?.touched }"
+            />
+            <div id="validationNameFeedback" class="invalid-feedback">Por favor, informe o nome completo.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card-header">
+      <h5>
+        <i class="feather icon-map-pin text-primary m-r-10"></i>
+        <small>Informações de Contato</small>
+      </h5>
+    </div>
+    <div class="card-body">
+      <div class="row">
+        <div class="col-sm-6">
+          <div class="form-group">
+            <label class="mb-2">
+              Email
+              <span class="text-danger">*</span>
+            </label>
+            <input
+              type="email"
+              class="form-control mb-0"
+              placeholder="Email"
+              id="email"
+              formControlName="email"
+              [ngClass]="{ 'is-invalid': formProfileUpdate.get('email')?.invalid && formProfileUpdate.get('email')?.touched }"
+            />
+            <div id="validationEmailFeedback" class="invalid-feedback">Por favor, informe o email válido.</div>
+          </div>
+        </div>
+        <div class="col-sm-6">
+          <div class="form-group">
+            <label class="mb-2">
+              Telefone
+              <span class="text-danger">*</span>
+            </label>
+            <input
+              type="text"
+              class="form-control mb-0"
+              placeholder="Telefone"
+              id="phone"
+              formControlName="phone"
+              mask="(00) 00000-0000||(00) 0000-0000"
+              [ngClass]="{ 'is-invalid': formProfileUpdate.get('phone')?.invalid && formProfileUpdate.get('phone')?.touched }"
+            />
+            <div id="validationPhoneFeedback" class="invalid-feedback">Por favor, informe o telefone válido.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card-footer text-end">
+      <button type="submit" class="btn btn-primary m-0" [disabled]="!formProfileUpdate.valid || loadingService.loading()" (click)="onSubmit()">
+        <span class="spinner-border spinner-border-sm me-2 align-middle" role="status" *ngIf="loadingService.loading()"></span>
+        <span class="align-middle">Salvar Alterações</span>
+      </button>
+    </div>
+  </form>
+</div>

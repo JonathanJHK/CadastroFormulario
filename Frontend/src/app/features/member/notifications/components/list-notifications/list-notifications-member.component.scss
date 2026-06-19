@@ -1,0 +1,17 @@
+::ng-deep #member__list-notifications {
+  .table th {
+    border-top: none !important;
+  }
+
+  .card-body {
+    padding-top: 0 !important;
+  }
+
+  .btn {
+    margin: 0px !important;
+  }
+
+  .mw-20rem {
+    max-width: 20rem !important;
+  }
+}

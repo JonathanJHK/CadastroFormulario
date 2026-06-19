@@ -1,0 +1,280 @@
+<div id="member__secure-form" class="row">
+  <div class="col-sm-12 mb-2 px-0">
+    <div class="float-end">
+      <button type="button" class="btn btn-icon-md btn-primary shadow-1 m-0" [routerLink]="['/member/forms/list']">
+        <i class="feather icon-list fs-5"></i>
+      </button>
+    </div>
+  </div>
+  <div class="card" *ngIf="allData$ | async as allData">
+    <form class="needs-validation" [formGroup]="formFireOccurrence">
+      <div class="card-header">
+        <h5>
+          <i class="feather icon-clipboard text-primary m-r-10"></i>
+          <small>Formulário para Acompanhamento Mensal de Ocorrências de Incêndios</small>
+        </h5>
+      </div>
+      <div class="card-body">
+        <div class="row">
+          <div class="col-sm-6">
+            <div class="form-group">
+              <label class="mb-2 fw-semibold">
+                Nome do responsável
+                <span class="text-danger">*</span>
+              </label>
+              <input
+                type="text"
+                class="form-control"
+                placeholder="Nome do responsável"
+                id="responsibleName"
+                formControlName="responsibleName"
+                [ngClass]="{
+                  'is-invalid': formFireOccurrence.get('responsibleName')?.invalid && formFireOccurrence.get('responsibleName')?.touched
+                }"
+              />
+              <div id="validationResponsibleNameFeedback" class="invalid-feedback">Por favor, informe o nome do responsável.</div>
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="form-group">
+              <label class="mb-2 fw-semibold">
+                Mês da ocorrência
+                <span class="text-danger">*</span>
+              </label>
+              <div class="input-group">
+                <input
+                  type="text"
+                  class="form-control"
+                  [bsConfig]="bsConfig"
+                  #dp="bsDatepicker"
+                  bsDatepicker
+                  [(bsValue)]="datePickerValue"
+                  [value]="formattedDate(datePickerValue)"
+                  (bsValueChange)="onDateChange($event)"
+                  [disabled]="true"
+                  [ngClass]="{ 'is-invalid': formFireOccurrence.get('month')?.invalid }"
+                />
+                <button class="btn btn-icon btn-outline-secondary" (click)="dp.toggle()" type="button">
+                  <i class="feather icon-calendar fs-6"></i>
+                </button>
+              </div>
+              <div id="validationMonthFeedback" class="invalid-feedback">Por favor, informe o mês da ocorrência.</div>
+            </div>
+          </div>
+          <div class="col-sm-12 mb-2">
+            <div class="alert alert-warning" role="alert">
+              <p class="mb-0">
+                <i class="feather icon-alert-circle m-r-5" style="font-size: 20px"></i>
+                Os dados acima não serão divulgados em tabulação em respeito ao compliance de cada empresa. Servem apenas para organização
+                interna da Reflore-MS.
+              </p>
+            </div>
+          </div>
+          <div class="col-sm-12 mb-3">
+            <div class="row">
+              <label class="mb-2 fw-semibold">Houve ocorrências de incêndios durante o mês nas áreas de gestão de sua empresa?</label>
+              <div class="col-sm-12">
+                <div class="form-check form-check-inline">
+                  <input
+                    class="form-check-input"
+                    type="radio"
+                    id="fireOccurrenceYes"
+                    [value]="true"
+                    (change)="onFireOccurrenceChange(true)"
+                    formControlName="occurred"
+                  />
+                  <label class="form-check-label" for="inlineRadio1">Sim</label>
+                </div>
+                <div class="form-check form-check-inline">
+                  <input
+                    class="form-check-input"
+                    type="radio"
+                    id="fireOccurrenceNo"
+                    [value]="false"
+                    (change)="onFireOccurrenceChange(false)"
+                    formControlName="occurred"
+                  />
+                  <label class="form-check-label" for="inlineRadio2">Não</label>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-sm-12" *ngIf="formFireOccurrence.get('occurred')?.value">
+            <div class="col-sm-12">
+              <div class="form-group">
+                <label class="mb-2 fw-semibold">
+                  Número TOTAL de ocorrências de incêndios registradas e/ou atendidos: (área própria e/ou de terceiros):
+                  <span class="text-danger">*</span>
+                </label>
+                <input
+                  type="number"
+                  class="form-control"
+                  placeholder="Número de ocorrências"
+                  id="numberOccurrences"
+                  formControlName="numberOccurrences"
+                  [ngClass]="{
+                    'is-invalid':
+                      formFireOccurrence.get('numberOccurrences')?.invalid && formFireOccurrence.get('numberOccurrences')?.touched
+                  }"
+                />
+                <div id="validationNumberOccurrencesFeedback" class="invalid-feedback">
+                  Por favor, informe o número de ocorrências de incêndios registradas e/ou atendidos.
+                </div>
+              </div>
+            </div>
+            <div class="col-sm-12">
+              <div class="form-group">
+                <label class="mb-2 fw-semibold">
+                  Número de ocorrências de incêndios registradas em áreas próprias (sob gestão da empresa):
+                  <span class="text-danger">*</span>
+                </label>
+                <input
+                  type="number"
+                  class="form-control"
+                  placeholder="Número de ocorrências"
+                  id="numberOccurrencesOwnArea"
+                  formControlName="numberOccurrencesOwnArea"
+                  [ngClass]="{
+                    'is-invalid':
+                      formFireOccurrence.get('numberOccurrencesOwnArea')?.invalid &&
+                      formFireOccurrence.get('numberOccurrencesOwnArea')?.touched
+                  }"
+                />
+                <div id="validationNumberOccurrencesOwnAreaFeedback" class="invalid-feedback">
+                  Por favor, informe o número de ocorrências de incêndios registradas em áreas sob gestão da empresa.
+                </div>
+              </div>
+            </div>
+            <div class="col-sm-12">
+              <div class="form-group">
+                <label class="mb-2 fw-semibold">
+                  Número de área própria queimada (sob gestão da empresa) durante a(s) ocorrência(s) no total do(s) foco(s) apurado(s) em
+                  hectares (exemplo: 15 hectares):
+                  <span class="text-danger">*</span>
+                </label>
+                <div class="input-group">
+                  <input
+                    type="number"
+                    class="form-control"
+                    placeholder="Número de área própria queimada"
+                    id="hectaresBurnedOwnArea"
+                    formControlName="hectaresBurnedOwnArea"
+                    [ngClass]="{
+                      'is-invalid':
+                        formFireOccurrence.get('hectaresBurnedOwnArea')?.invalid && formFireOccurrence.get('hectaresBurnedOwnArea')?.touched
+                    }"
+                  />
+                  <span class="input-group-text"><small>hectares</small></span>
+                </div>
+                <div
+                  id="validationHectaresBurnedOwnAreaFeedback"
+                  class="invalid-feedback d-block"
+                  *ngIf="
+                    formFireOccurrence.get('hectaresBurnedOwnArea')?.invalid && formFireOccurrence.get('hectaresBurnedOwnArea')?.touched
+                  "
+                >
+                  Por favor, informe o número de área própria queimada durante a(s) ocorrência(s) no total do(s) foco(s) apurado(s) em
+                  hectares.
+                </div>
+              </div>
+            </div>
+            <div class="col-sm-12">
+              <div class="form-group row">
+                <label class="mb-2 fw-semibold">
+                  Atuou em incêndios em áreas de vizinhos ou parceiros?
+                  <span class="text-danger">*</span>
+                </label>
+                <div class="col-sm-12">
+                  <div class="form-check form-check-inline">
+                    <input
+                      class="form-check-input"
+                      type="radio"
+                      id="actedNeighborAreaYes"
+                      [value]="true"
+                      formControlName="actedNeighborArea"
+                      (change)="onActedNeighborAreaChange(true)"
+                    />
+                    <label class="form-check-label" for="inlineRadio1">Sim</label>
+                  </div>
+                  <div class="form-check form-check-inline">
+                    <input
+                      class="form-check-input"
+                      type="radio"
+                      id="actedNeighborAreaNo"
+                      [value]="false"
+                      formControlName="actedNeighborArea"
+                      (change)="onActedNeighborAreaChange(false)"
+                    />
+                    <label class="form-check-label" for="inlineRadio2">Não</label>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-sm-12" *ngIf="formFireOccurrence.get('actedNeighborArea')?.value">
+              <div class="form-group">
+                <label class="mb-2 fw-semibold">
+                  Número de atuação em incêndios em áreas de vizinhos ou parceiros
+                  <span class="text-danger">*</span>
+                </label>
+                <input
+                  type="number"
+                  class="form-control"
+                  placeholder="Número de atuação em incêndios em áreas de vizinhos ou parceiros"
+                  id="timesActedNeighborArea"
+                  formControlName="timesActedNeighborArea"
+                  [ngClass]="{
+                    'is-invalid':
+                      formFireOccurrence.get('timesActedNeighborArea')?.invalid && formFireOccurrence.get('timesActedNeighborArea')?.touched
+                  }"
+                />
+                <div id="validationTimesActedNeighborAreaFeedback" class="invalid-feedback">
+                  Por favor, informe o número de atuação em incêndios em áreas de vizinhos ou parceiros.
+                </div>
+              </div>
+            </div>
+            <div class="col-sm-12" *ngIf="formFireOccurrence.get('actedNeighborArea')?.value">
+              <div class="form-group">
+                <label class="mb-2 fw-semibold">
+                  Quantos hectares afetados em áreas de vizinhos ou parceiros:
+                  <span class="text-danger">*</span>
+                </label>
+                <div class="input-group">
+                  <input
+                    type="number"
+                    class="form-control"
+                    placeholder="Número de área queimada em área de vizinhos ou parceiros."
+                    id="hectaresBurnedNeighborArea"
+                    formControlName="hectaresBurnedNeighborArea"
+                    [ngClass]="{
+                      'is-invalid':
+                        formFireOccurrence.get('hectaresBurnedNeighborArea')?.invalid &&
+                        formFireOccurrence.get('hectaresBurnedNeighborArea')?.touched
+                    }"
+                  />
+                  <span class="input-group-text"><small>hectares</small></span>
+                </div>
+                <div
+                  id="validationHectaresBurnedNeighborAreaFeedback"
+                  class="invalid-feedback d-block"
+                  *ngIf="
+                    formFireOccurrence.get('hectaresBurnedNeighborArea')?.invalid &&
+                    formFireOccurrence.get('hectaresBurnedNeighborArea')?.touched
+                  "
+                >
+                  Por favor, informe o número de área queimada em área de vizinhos ou parceiros.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card-footer text-end">
+        <button type="submit" class="btn btn-primary m-0" [disabled]="isFormInvalid" (click)="onSubmitFireOccurrence()">
+          <span class="spinner-border spinner-border-sm me-2 align-middle" role="status" *ngIf="loadingService.loading()"></span>
+          <span>Enviar</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

@@ -1,0 +1,192 @@
+<div id="admin__list-notifications" class="row">
+  <div class="col-sm-12 mb-2 px-0">
+    <div class="float-end">
+      <button
+        type="button"
+        class="btn btn-icon-md btn-primary shadow-1 m-0"
+        ngbPopover="Criar notificação"
+        triggers="mouseenter:mouseleave"
+        popoverClass="popover-primary"
+        [routerLink]="['/admin/notifications/create']"
+      >
+        <i class="feather icon-plus fs-5"></i>
+      </button>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-header">
+      <h5>
+        <i class="feather icon-clipboard text-primary m-r-10"></i>
+        <small>Listagem de Notificações</small>
+      </h5>
+    </div>
+    <div class="card-body">
+      <div>
+        <h5 class="card-title mt-4">Notificações Recorrentes</h5>
+        <hr class="mb-0" />
+        <div class="table-responsive">
+          <table class="table table-striped">
+            <thead>
+              <tr>
+                <th class="text-muted text-center">Ativo</th>
+                <th class="text-muted">Título</th>
+                <th class="text-muted">Mensagem</th>
+                <th class="text-muted">Frequência</th>
+                <th class="text-muted">Criado em</th>
+                <th class="text-muted text-center">Ação</th>
+              </tr>
+            </thead>
+            <tbody *ngIf="notificationsRecurring$ | async as notificationsRecurring">
+              <tr *ngIf="notificationsRecurring.data.length === 0">
+                <td colspan="10" class="text-muted">Nenhuna notificação encontrada</td>
+              </tr>
+              <tr class="align-middle" *ngFor="let item of notificationsRecurring.data; let i = index">
+                <td>
+                  <div class="form-check form-switch align-items-center p-0 m-0 d-flex justify-content-center flex-column form-control-lg">
+                    <input
+                      class="form-check-input m-0 cursor-pointer"
+                      type="checkbox"
+                      role="switch"
+                      [attr.id]="'switch-' + i"
+                      [attr.aria-checked]="item.isActive"
+                      [checked]="item.isActive"
+                      triggers="mouseenter:mouseleave"
+                      [ngbPopover]="item.isActive ? 'Desativar' : 'Ativar'"
+                      [disabled]="loadingService.loading()"
+                      (change)="onActiveChange($event, item)"
+                    />
+                  </div>
+                </td>
+                <td>{{ item.title }}</td>
+                <td class="text-truncate mw-20rem">{{ item.description }}</td>
+                <td>{{ item.repeatInterval | repeatInterval }}</td>
+                <td>{{ item.createdAt | date: 'dd/MM/yyyy HH:mm' }}</td>
+                <td>
+                  <div class="d-flex align-items-center justify-content-center gap-1">
+                    <button
+                      type="button"
+                      class="btn btn-icon-sm btn-primary"
+                      ngbPopover="Visualizar"
+                      triggers="mouseenter:mouseleave"
+                      popoverClass="popover-primary"
+                      (click)="openModal(content, item)"
+                    >
+                      <i class="feather icon-eye"></i>
+                    </button>
+                    <button
+                      type="button"
+                      class="btn btn-icon-sm btn-danger"
+                      ngbPopover="Excluir"
+                      triggers="mouseenter:mouseleave"
+                      popoverClass="popover-primary"
+                      (click)="confirmModalDelete(item)"
+                    >
+                      <i class="feather icon-trash"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <app-pagination
+          [total]="paginationNotificationsRecurring.total"
+          [page]="paginationNotificationsRecurring.page"
+          [limit]="paginationNotificationsRecurring.limit"
+          [pageSizeOptions]="[5, 10, 25, 50]"
+          (pageChange)="onPageChangeRecurring($event)"
+          (limitChange)="onLimitChangeRecurring($event)"
+        ></app-pagination>
+      </div>
+      <div>
+        <h5 class="card-title mt-4">Notificações Simples</h5>
+        <hr class="mb-0" />
+        <div class="table-responsive">
+          <table class="table table-striped">
+            <thead>
+              <tr>
+                <th class="text-muted">Título</th>
+                <th class="text-muted">Mensagem</th>
+                <th class="text-muted">Criado em</th>
+                <th class="text-muted text-center">Ação</th>
+              </tr>
+            </thead>
+            <tbody *ngIf="notificationsSimple$ | async as notificationsSimple">
+              <tr *ngIf="notificationsSimple.data.length === 0">
+                <td colspan="10" class="text-muted">Nenhuma notificação encontrada</td>
+              </tr>
+              <tr class="align-middle" *ngFor="let item of notificationsSimple.data">
+                <td>{{ item.title }}</td>
+                <td class="text-truncate mw-20rem">{{ item.description }}</td>
+                <td>{{ item.createdAt | date: 'dd/MM/yyyy HH:mm' }}</td>
+                <td>
+                  <div class="d-flex align-items-center justify-content-center gap-1">
+                    <button
+                      type="button"
+                      class="btn btn-icon-sm btn-primary"
+                      ngbPopover="Visualizar"
+                      triggers="mouseenter:mouseleave"
+                      popoverClass="popover-primary"
+                      (click)="openModal(content, item)"
+                    >
+                      <i class="feather icon-eye"></i>
+                    </button>
+                    <button
+                      type="button"
+                      class="btn btn-icon-sm btn-danger"
+                      ngbPopover="Excluir"
+                      triggers="mouseenter:mouseleave"
+                      popoverClass="popover-primary"
+                      (click)="confirmModalDelete(item)"
+                    >
+                      <i class="feather icon-trash"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <app-pagination
+          [total]="paginationNotificationsSimple.total"
+          [page]="paginationNotificationsSimple.page"
+          [limit]="paginationNotificationsSimple.limit"
+          [pageSizeOptions]="[5, 10, 25, 50]"
+          (pageChange)="onPageChangeSimple($event)"
+          (limitChange)="onLimitChangeSimple($event)"
+        ></app-pagination>
+      </div>
+    </div>
+  </div>
+</div>
+
+<ng-template #content let-modal>
+  <div class="modal-header">
+    <h5 class="modal-title" id="modal-basic-title">
+      <i class="bi bi-bell me-2"></i>
+      Notificação
+    </h5>
+    <button type="button" class="btn-close" aria-label="Fechar" (click)="modal.dismiss('Cross click')"></button>
+  </div>
+
+  <div class="modal-body">
+    <div class="mb-3">
+      <label class="form-label text-muted">Título</label>
+      <div class="fw-semibold fs-6 text-body">
+        {{ selectedNotification?.title }}
+      </div>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label text-muted">Mensagem</label>
+      <div class="text-body" [innerHTML]="getDescriptionWithBreaks()"></div>
+    </div>
+
+    <div class="mb-0">
+      <label class="form-label text-muted">Enviado em</label>
+      <div class="text-secondary">
+        {{ selectedNotification?.createdAt | date: 'dd/MM/yyyy HH:mm' }}
+      </div>
+    </div>
+  </div>
+</ng-template>

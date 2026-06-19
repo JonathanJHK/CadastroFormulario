@@ -1,0 +1,9 @@
+<div class="">
+  <a [routerLink]="['/dashboard/default/']" class="b-brand">
+    <div class="b-bg" style="background: none;">
+      <img [src]="'assets/images/logo.png'" class="img-fluid"/>
+    </div>
+    <span class="b-title">{{ environment.name }}</span>
+  </a>
+  <a href="javascript:" class="mobile-menu" [ngClass]="{ on: navCollapsed }" id="mobile-collapse" (click)="navCollapse()"><span></span></a>
+</div>

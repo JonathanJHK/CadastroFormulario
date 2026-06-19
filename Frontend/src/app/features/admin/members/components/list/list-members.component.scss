@@ -1,0 +1,34 @@
+::ng-deep #admin__list-members {
+  .table th {
+    border-top: none !important;
+  }
+
+  .card-body {
+    padding-top: 0 !important;
+  }
+
+  .btn {
+    margin: 0px !important;
+  }
+
+  .w-25rem {
+    width: 2.5rem !important;
+  }
+
+  .h-small {
+    height: 1.6rem !important;
+  }
+
+  .dropdown-toggle::after {
+    display: none !important;
+  }
+
+  .dropdown-menu button {
+    color: #888 !important;
+    font-size: 14px !important;
+
+    i {
+      margin-right: 10px;
+    }
+  }
+}

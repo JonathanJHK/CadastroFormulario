@@ -1,0 +1,9 @@
+::ng-deep #admin__dashboard {
+  .card-general i {
+    position: absolute;
+    right: 50px;
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: 0.5;
+  }
+}

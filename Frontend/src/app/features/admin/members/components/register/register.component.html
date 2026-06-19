@@ -1,0 +1,211 @@
+<div id="admin__register-members" class="row">
+  <div class="col-sm-12 mb-2">
+    <div class="float-end d-flex gap-1">
+      <button
+        type="button"
+        class="btn btn-icon-md btn-primary shadow-1"
+        ngbPopover="Aprovar Membros"
+        triggers="mouseenter:mouseleave"
+        [routerLink]="['/admin/members/approval']"
+      >
+        <i class="feather icon-user-check fs-5"></i>
+      </button>
+      <button
+        type="button"
+        class="btn btn-icon-md btn-primary shadow-1"
+        ngbPopover="Listagem de Membros"
+        triggers="mouseenter:mouseleave"
+        [routerLink]="['/admin/members/list']"
+      >
+        <i class="feather icon-list fs-5"></i>
+      </button>
+    </div>
+  </div>
+  <div class="col-sm-12">
+    <div class="card">
+      <div class="card-header">
+        <h5>
+          <i class="feather icon-user-plus text-primary m-r-10"></i>
+          <small>Cadastrar Novo Membro</small>
+        </h5>
+      </div>
+      <div class="card-body">
+        <form class="needs-validation" [formGroup]="formMemberRegister">
+          <div class="row">
+            <div class="col-sm-6">
+              <div class="form-group">
+                <label class="mb-2">
+                  Nome Completo
+                  <span class="text-danger">*</span>
+                </label>
+                <input
+                  type="text"
+                  class="form-control"
+                  placeholder="Nome Completo"
+                  id="name"
+                  formControlName="name"
+                  [ngClass]="{ 'is-invalid': formMemberRegister.get('name')?.invalid && formMemberRegister.get('name')?.touched }"
+                />
+                <div id="validationNameFeedback" class="invalid-feedback">Por favor, informe o nome completo.</div>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="form-group">
+                <label class="mb-2">
+                  Nome da Empresa
+                  <span class="text-danger">*</span>
+                </label>
+                <input
+                  type="text"
+                  class="form-control"
+                  placeholder="Nome da Empresa"
+                  id="company"
+                  formControlName="company"
+                  [ngClass]="{ 'is-invalid': formMemberRegister.get('company')?.invalid && formMemberRegister.get('company')?.touched }"
+                />
+                <div id="validationCompanyFeedback" class="invalid-feedback">Por favor, informe o nome da empresa.</div>
+              </div>
+            </div>
+            <div class="col-sm-4">
+              <div class="form-group">
+                <label class="mb-2">
+                  Nome de Usuário
+                  <small class="text-muted">(Login)</small>
+                  <span class="text-danger">*</span>
+                </label>
+                <input
+                  type="text"
+                  class="form-control"
+                  placeholder="Nome de Usuário"
+                  id="username"
+                  mask="A*"
+                  formControlName="username"
+                  [ngClass]="{ 'is-invalid': formMemberRegister.get('username')?.invalid && formMemberRegister.get('username')?.touched }"
+                />
+                <div id="validationUsernameFeedback" class="invalid-feedback">
+                  @if (formMemberRegister.get('username')?.hasError('usernameTaken')) {
+                    <span>Este nome de usuário já está em uso.</span>
+                  } @else {
+                    Por favor, informe o nome de usuário válido. (Min. 3 e máx. 20 caracteres)
+                  }
+                </div>
+                <div class="invalid-feedback"></div>
+              </div>
+            </div>
+            <div class="col-sm-8">
+              <div class="form-group">
+                <label class="mb-2">
+                  Email
+                  <span class="text-danger">*</span>
+                </label>
+                <input
+                  type="email"
+                  class="form-control"
+                  placeholder="Email"
+                  id="email"
+                  formControlName="email"
+                  [ngClass]="{ 'is-invalid': formMemberRegister.get('email')?.invalid && formMemberRegister.get('email')?.touched }"
+                />
+                <div id="validationEmailFeedback" class="invalid-feedback">Por favor, informe o email válido.</div>
+              </div>
+            </div>
+            <div class="col-sm-7">
+              <div class="form-group">
+                <label class="mb-2">
+                  Telefone
+                  <span class="text-danger">*</span>
+                </label>
+                <input
+                  type="text"
+                  class="form-control"
+                  placeholder="Telefone"
+                  id="phone"
+                  formControlName="phone"
+                  mask="(00) 00000-0000||(00) 0000-0000"
+                  [ngClass]="{ 'is-invalid': formMemberRegister.get('phone')?.invalid && formMemberRegister.get('phone')?.touched }"
+                />
+                <div id="validationPhoneFeedback" class="invalid-feedback">Por favor, informe o telefone válido.</div>
+              </div>
+            </div>
+            <div class="col-sm-5">
+              <div class="form-group">
+                <label class="mb-2">
+                  Tipo de Usuário
+                  <span class="text-danger">*</span>
+                </label>
+                <select
+                  class="form-select form-control"
+                  id="role"
+                  formControlName="role"
+                  [ngClass]="{ 'is-invalid': formMemberRegister.get('role')?.invalid && formMemberRegister.get('role')?.touched }"
+                >
+                  <option value="admin">Administrador</option>
+                  <option selected value="member">Membro/Parceiro</option>
+                </select>
+                <div id="validationRoleFeedback" class="invalid-feedback">Por favor, informe o tipo de usuário.</div>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="form-group">
+                <label class="mb-2">
+                  Senha
+                  <span class="text-danger">*</span>
+                </label>
+                <input
+                  type="password"
+                  class="form-control"
+                  placeholder="Senha"
+                  id="password"
+                  formControlName="password"
+                  [ngClass]="{ 'is-invalid': formMemberRegister.get('password')?.invalid && formMemberRegister.get('password')?.touched }"
+                />
+                <div id="validationPasswordFeedback" class="invalid-feedback">
+                  Por favor, informe a senha válida. (Min. 6 caracteres, maiúsculas, minúsculas e números)
+                </div>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="form-group">
+                <label class="mb-2">
+                  Confirmar Senha
+                  <span class="text-danger">*</span>
+                </label>
+                <input
+                  type="password"
+                  class="form-control"
+                  placeholder="Confirmar Senha"
+                  id="confirmPassword"
+                  formControlName="confirmPassword"
+                  [ngClass]="{
+                    'is-invalid': formMemberRegister.get('confirmPassword')?.invalid && formMemberRegister.get('confirmPassword')?.touched
+                  }"
+                />
+                <div id="validationPasswordConfirmFeedback" class="invalid-feedback">
+                  @if (form['confirmPassword'].errors && form['confirmPassword'].touched) {
+                    @if (form['confirmPassword'].errors['required']) {
+                      Por favor, informe a confirmação da senha.
+                    }
+                    @if (form['confirmPassword'].errors['matching']) {
+                      As senhas devem ser iguais.
+                    }
+                  }
+                </div>
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="card-footer text-end">
+        <button
+          type="submit"
+          class="btn btn-primary m-0"
+          [disabled]="!formMemberRegister.valid || loadingService.loading()"
+          (click)="onSubmit()"
+        >
+          <span class="spinner-border spinner-border-sm me-2 align-middle" role="status" *ngIf="loadingService.loading()"></span>
+          Cadastrar
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,208 @@
+<div class="row" id="member__dashboard">
+  <div class="col-sm-12 mb-2">
+    <div class="float-start">
+      <app-month-year-picker (dateChange)="onDateChange($event)"></app-month-year-picker>
+    </div>
+  </div>
+  @for (cardGeral of cardsGeral; track cardGeral.id; let i = $index) {
+    <div class="{{ cardGeral.design }} col-xl-4">
+      <div class="card card-general" [ngClass]="{ 'bg-theme': i === 0 }">
+        <div class="card-body">
+          <h6 class="mb-2" [ngClass]="{ 'text-white': i === 0 }">{{ cardGeral.title }}</h6>
+          <h2 class="mb-2 f-w-300" [ngClass]="{ 'text-white': i === 0 }">{{ cardGeral.amount }}</h2>
+          <i class=" {{ cardGeral.icon }} f-50" [ngClass]="{ 'text-white': i === 0 }"></i>
+        </div>
+      </div>
+    </div>
+  }
+
+  <div class="col-xl-8">
+    <div class="card">
+      <div class="card-header">
+        <h5>
+          <small>Ocorrências de Incêndio por Mês</small>
+        </h5>
+      </div>
+      <div class="card-body">
+        <apx-chart *ngIf="monthlySeries.length > 0" [series]="monthlySeries" [chart]="{ type: 'line' }" [xaxis]="monthlyXAxis"></apx-chart>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-xl-4">
+    <div class="card bg-gradient bg-info">
+      @for (list of card; track list.id) {
+        <div class="card-block py-3 {{ list.design }}">
+          <div class="row d-flex align-items-center">
+            <div class="col-auto">
+              <i class="feather {{ list.icon }} f-30"></i>
+            </div>
+            <div class="col">
+              <h3 class="f-w-300 text-white">{{ list.number }}</h3>
+              <small class="d-block text-uppercase text-white">{{ list.text }}</small>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+    <div class="card">
+      <div class="card-header">
+        <h5>
+          <small>Ocorrências de Incêndio por Área</small>
+        </h5>
+      </div>
+      <div class="card-body">
+        <apx-chart
+          *ngIf="ocorrencesByAreaSeries.length > 0"
+          [series]="ocorrencesByAreaSeries"
+          [chart]="{ type: 'donut', height: 200 }"
+          [labels]="ocorrencesByAreaLabels"
+          [legend]="{ position: 'bottom' }"
+        ></apx-chart>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-xl-8">
+    <div class="card">
+      <div class="card-header">
+        <h5>
+          <small>Hectares Queimados por Mês</small>
+        </h5>
+      </div>
+      <div class="card-body">
+        <apx-chart
+          *ngIf="hectaresComparisonSeries.length > 0"
+          [series]="hectaresComparisonSeries"
+          [chart]="{ type: 'area' }"
+          [xaxis]="hectaresComparisonXAxis"
+        ></apx-chart>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-xl-4">
+    @for (list of social_card; track list.id) {
+      <div class="{{ list.design }} col-xl-12">
+        <div class="card card-social">
+          <div class="card-block border-bottom">
+            <div class="row align-items-center justify-content-center">
+              <div class="col-auto">
+                <i class="{{ list.icon }} f-36"></i>
+              </div>
+              <div class="col text-end">
+                <h3>{{ list.amount }}</h3>
+                <h5 class="{{ list.color }} mb-0">
+                  {{ list.percentage }}
+                  <span class="text-muted">Total Hectares Atingidos</span>
+                </h5>
+              </div>
+            </div>
+          </div>
+          <div class="card-block">
+            <div class="row align-items-center justify-content-center card-active">
+              <div class="col-6">
+                <h6 class="text-center m-b-10">
+                  <span class="text-muted m-r-5">Área Prórpia:</span><br/>
+                  {{ list.target }} ha
+                </h6>
+                <ngb-progressbar type="progress-bar {{ list.progress_bg }}" height="6px" [value]="list.progress"></ngb-progressbar>
+              </div>
+              <div class="col-6">
+                <h6 class="text-center m-b-10">
+                  <span class="text-muted m-r-5">Área de Terceiros:</span><br/>
+                  {{ list.duration }} ha
+                </h6>
+                <ngb-progressbar type="progress-bar {{ list.progress_bg_2 }}" height="6px" [value]="list.progress2"></ngb-progressbar>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    }
+    <div class="card">
+      <div class="card-header">
+        <h5>
+          <small>Hectares Queimados por Área</small>
+        </h5>
+      </div>
+      <div class="card-body">
+        <apx-chart
+          *ngIf="hectaresByAreaBarSeries.length > 0"
+          [series]="hectaresByAreaBarSeries"
+          [chart]="{ type: 'bar', height: 300 }"
+          [xaxis]="{ categories: hectaresByAreaLabels }"
+          [plotOptions]="{ bar: { horizontal: false } }"
+          [legend]="{ position: 'bottom' }"
+        ></apx-chart>
+      </div>
+    </div>
+  </div>
+
+  <!-- <div class="col-xl-12 col-md-12">
+    <div class="col-xl-4 col-md-6">
+      <app-card cardTitle="Rating">
+        <div class="row align-items-center justify-content-center m-b-20">
+          <div class="col-6">
+            <h2 class="f-w-300 d-flex align-items-center float-start m-0">
+              4.7
+              <i class="fas fa-star f-10 m-l-10 text-c-yellow"></i>
+            </h2>
+          </div>
+          <div class="col-6">
+            <h6 class="d-flex align-items-center float-end m-0">
+              0.4
+              <i class="fas fa-caret-up text-c-green f-22 m-l-10"></i>
+            </h6>
+          </div>
+        </div>
+        <div class="row">
+          @for (list of progressing; track list; let last = $last) {
+            <div class="col-xl-12">
+              <h6 class="align-items-center float-start">
+                <i class="fas fa-star f-10 m-r-10 text-c-yellow"></i>
+                {{ list.number }}
+              </h6>
+              <h6 class="align-items-center float-end">{{ list.amount }}</h6>
+              <div class="m-t-30" [ngClass]="{ 'm-b-20': !last }">
+                <ngb-progressbar type="progress-bar {{ list.progress_bg }}" height="6px" [value]="list.progress"></ngb-progressbar>
+              </div>
+            </div>
+          }
+        </div>
+      </app-card>
+    </div>
+    <div class="col-xl-8 col-md-6">
+      <app-card cardTitle="Recent Users" cardClass="Recent-Users table-card" blockClass="p-0">
+        <div class="table-responsive">
+          <table class="table table-hover mb-0">
+            <tbody>
+              @for (table of tables; track table) {
+                <tr class="unread">
+                  <td>
+                    <img class="rounded-circle" style="width: 40px" src="{{ table.src }}" alt="activity-user" />
+                  </td>
+                  <td>
+                    <h6 class="mb-1">{{ table.title }}</h6>
+                    <p class="m-0">{{ table.text }}</p>
+                  </td>
+                  <td>
+                    <h6 class="text-muted">
+                      <i class="fas fa-circle {{ table.color }} f-10 m-r-15"></i>
+                      {{ table.time }}
+                    </h6>
+                  </td>
+                  <td>
+                    <a href="javascript:" class="badge me-2 theme-bg2 text-white f-12">Reprovar</a>
+                    <a href="javascript:" class="badge me-2 theme-bg text-white f-12">Aprovar</a>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </app-card>
+    </div>
+  </div> -->
+</div>
+
